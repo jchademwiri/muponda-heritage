@@ -66,16 +66,80 @@ export const chademwiriMembers: FamilyMember[] = [
   { id: 'naison', name: 'Naison', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
   { id: 'aaron', name: 'Aaron', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
   { id: 'george-mai-emma', name: 'George', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true, notes: 'Named after his father, George.' },
-  { id: 'nelson', name: 'Nelson', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true, spouseIds: ['mai-talent'] },
+  { id: 'nelson', name: 'Nelson', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true, spouseIds: ['mai-talent', 'mai-monica', 'mai-george', 'mai-tendai', 'mai-tanya', 'mai-wishmore', 'mai-patrick'] },
   { id: 'peter', name: 'Peter', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
   { id: 'judah', name: 'Judah', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
   { id: 'jeremiah', name: 'Jeremiah', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
   { id: 'prisca', name: 'Prisca', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
   { id: 'amon', name: 'Amon', fatherId: 'george', motherId: 'mai-emma', generation: 2, confirmed: true },
 
+  // Nelson's wives
   { id: 'mai-talent', name: 'Mai Talent', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, Talent.' },
+  { id: 'mai-monica', name: 'Mai Monica', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, Monica.' },
+  { id: 'mai-george', name: 'Mai George', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, George.' },
+  { id: 'mai-tendai', name: 'Mai Tendai', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, Tendai.' },
+  { id: 'mai-tanya', name: 'Mai Tanya', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, Tanya.' },
+  { id: 'mai-wishmore', name: 'Mai Wishmore', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, Wishmore, who passed away.' },
+  { id: 'mai-patrick', name: 'Mai Patrick', generation: 2, confirmed: true, spouseIds: ['nelson'], notes: 'Named for firstborn, Patrick.' },
+
+  // Children of Nelson & Mai Talent
   { id: 'talent', name: 'Talent', fatherId: 'nelson', motherId: 'mai-talent', generation: 3, confirmed: true },
-  { id: 'george-nelson', name: 'George', fatherId: 'nelson', motherId: 'mai-talent', generation: 3, confirmed: true },
+  { id: 'naison-nelson', name: 'Naison', fatherId: 'nelson', motherId: 'mai-talent', generation: 3, confirmed: true },
+  { id: 'deneo', name: 'Deneo', fatherId: 'talent', generation: 4, confirmed: true },
+  { id: 'kanyi', name: 'Kanyi', fatherId: 'talent', generation: 4, confirmed: true },
+  { id: 'naledy', name: 'Naledy', fatherId: 'talent', generation: 4, confirmed: true },
+
+  // Children of Nelson & Mai Monica
+  { id: 'monica-nelson', name: 'Monica', fatherId: 'nelson', motherId: 'mai-monica', generation: 3, confirmed: true },
+  { id: 'cherish', name: 'Cherish', fatherId: 'nelson', motherId: 'mai-monica', generation: 3, confirmed: true },
+  { id: 'zephe', name: 'Zephe', fatherId: 'nelson', motherId: 'mai-monica', generation: 3, confirmed: true },
+  { id: 'mercyline', name: 'Mercyline', fatherId: 'nelson', motherId: 'mai-monica', generation: 3, confirmed: true },
+  { id: 'aoron', name: 'Aoron', fatherId: 'nelson', motherId: 'mai-monica', generation: 3, confirmed: true },
+  { id: 'yarah', name: 'Yarah', fatherId: 'monica-nelson', generation: 4, confirmed: true },
+  { id: 'ayanda', name: 'Ayanda', fatherId: 'monica-nelson', generation: 4, confirmed: true },
+  { id: 'yallan', name: 'Yallan', fatherId: 'monica-nelson', generation: 4, confirmed: true },
+  { id: 'shyline', name: 'Shyline', fatherId: 'cherish', generation: 4, confirmed: true },
+
+  // Children of Nelson & Mai George
+  { id: 'george-nelson', name: 'George', fatherId: 'nelson', motherId: 'mai-george', generation: 3, confirmed: true },
+  { id: 'memory', name: 'Memory', fatherId: 'nelson', motherId: 'mai-george', generation: 3, confirmed: true },
+  { id: 'sheila', name: 'Sheila', fatherId: 'nelson', motherId: 'mai-george', generation: 3, confirmed: true },
+  { id: 'monica-george', name: 'Monica', fatherId: 'nelson', motherId: 'mai-george', generation: 3, confirmed: true },
+  { id: 'juniour', name: 'Juniour', fatherId: 'nelson', motherId: 'mai-george', generation: 3, confirmed: true },
+  { id: 'elsa', name: 'Elsa', fatherId: 'nelson', motherId: 'mai-george', generation: 3, confirmed: true },
+  { id: 'tylon', name: 'Tylon', fatherId: 'memory', generation: 4, confirmed: true },
+
+  // Children of Nelson & Mai Tendai
+  { id: 'tendai', name: 'Tendai', fatherId: 'nelson', motherId: 'mai-tendai', generation: 3, confirmed: true },
+  { id: 'dorcas', name: 'Dorcas', fatherId: 'nelson', motherId: 'mai-tendai', generation: 3, confirmed: true },
+  { id: 'sarah-nelson', name: 'Sarah', fatherId: 'nelson', motherId: 'mai-tendai', generation: 3, confirmed: true },
+  { id: 'petros', name: 'Petros', fatherId: 'nelson', motherId: 'mai-tendai', generation: 3, confirmed: true },
+  { id: 'juliet-nelson', name: 'Juliet', fatherId: 'nelson', motherId: 'mai-tendai', generation: 3, confirmed: true },
+  { id: 'sophia-nelson', name: 'Sophia', fatherId: 'nelson', motherId: 'mai-tendai', generation: 3, confirmed: true },
+  { id: 'ryan', name: 'Ryan', fatherId: 'tendai', generation: 4, confirmed: true },
+  { id: 'reila', name: 'Reila', fatherId: 'tendai', generation: 4, confirmed: true },
+
+  // Children of Nelson & Mai Tanya
+  { id: 'tanya', name: 'Tanya', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'sheron', name: 'Sheron', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'peace', name: 'Peace', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'rejoice', name: 'Rejoice', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'praise', name: 'Praise', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'blessing', name: 'Blessing', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'elton', name: 'Elton', fatherId: 'nelson', motherId: 'mai-tanya', generation: 3, confirmed: true },
+  { id: 'tilden', name: 'Tilden', fatherId: 'tanya', generation: 4, confirmed: true },
+  { id: 'tedrick', name: 'Tedrick', fatherId: 'tanya', generation: 4, confirmed: true },
+
+  // Children of Nelson & Mai Wishmore
+  { id: 'wishmore', name: 'Wishmore', fatherId: 'nelson', motherId: 'mai-wishmore', generation: 3, confirmed: true, notes: 'Passed away.' },
+  { id: 'adoff', name: 'Adoff', fatherId: 'nelson', motherId: 'mai-wishmore', generation: 3, confirmed: true },
+  { id: 'mitchelle', name: 'Mitchelle', fatherId: 'nelson', motherId: 'mai-wishmore', generation: 3, confirmed: true },
+  { id: 'krish', name: 'Krish', fatherId: 'nelson', motherId: 'mai-wishmore', generation: 3, confirmed: true },
+
+  // Children of Nelson & Mai Patrick
+  { id: 'patrick', name: 'Patrick', fatherId: 'nelson', motherId: 'mai-patrick', generation: 3, confirmed: true },
+  { id: 'pardon-nelson', name: 'Pardon', fatherId: 'nelson', motherId: 'mai-patrick', generation: 3, confirmed: true },
+  { id: 'power', name: 'Power', fatherId: 'nelson', motherId: 'mai-patrick', generation: 3, confirmed: true },
 
   { id: 'elisha-1971', name: 'Elisha', birthYear: 1971, fatherId: 'george', motherId: 'mai-elisha', generation: 2, confirmed: true },
   { id: 'grace-1974', name: 'Grace', birthYear: 1974, fatherId: 'george', motherId: 'mai-elisha', generation: 2, confirmed: true },

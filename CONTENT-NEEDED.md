@@ -69,7 +69,15 @@ in `src/data/families/index.ts`. Data lives in
       Aaron, George (named after his father), Nelson, Peter, Judah,
       Jeremiah, Prisca, Amon (still flagging "Emma"/"Emah" as possibly the
       same person with two spellings — merge if so)
-- [x] Nelson's children (with Mai Talent): Talent, George
+- [x] Nelson's full family confirmed — 7 wives: Mai Talent (Talent, Naison),
+      Mai Monica (Monica, Cherish, Zephe, Mercyline, Aoron), Mai George
+      (George, Memory, Sheila, Monica, Juniour, Elsa), Mai Tendai (Tendai,
+      Dorcas, Sarah, Petros, Juliet, Sophia), Mai Tanya (Tanya, Sheron,
+      Peace, Rejoice, Praise, Blessing, Elton), Mai Wishmore (Wishmore —
+      passed away — Adoff, Mitchelle, Krish), Mai Patrick (Patrick, Pardon,
+      Power) — plus grandchildren under Talent, Monica, Cherish, Memory,
+      Tendai, and Tanya. Corrects earlier info: George belongs to Mai
+      George, not Mai Talent.
 - [x] Mai Fatima's second child, Mukundi, added under Sylvester '78
 
 **Still open for Chademwiri:**
