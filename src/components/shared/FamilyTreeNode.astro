@@ -14,6 +14,7 @@ interface Props {
 const { person, members } = Astro.props;
 const spouses = getSpouses(members, person.id);
 const directChildren = getChildren(members, person.id);
+const hasDescendants = spouses.length > 0 || directChildren.length > 0;
 ---
 
 <li id={person.id} class='scroll-mt-24'>
@@ -21,7 +22,9 @@ const directChildren = getChildren(members, person.id);
     <summary
       class='cursor-pointer inline-flex items-center gap-2 py-1 marker:text-muponda-green'
     >
-      <span class='font-semibold text-foreground'>{person.name}</span>
+      <span class:list={['text-foreground', hasDescendants ? 'font-semibold' : 'font-normal']}>
+        {person.name}
+      </span>
       {
         person.birthYear && (
           <span class='text-xs text-muted-foreground'>b. {person.birthYear}</span>
