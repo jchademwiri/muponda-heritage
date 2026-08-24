@@ -66,11 +66,23 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
     </div>
 
     <div id='view-mindmap' class='hidden'>
-      <p class='text-sm text-muted-foreground mb-3'>
-        Click a node to expand or collapse its branch.
-      </p>
-      <div class='bg-card border border-border rounded-xl p-2'>
-        <svg id='mindmap-svg' class='w-full' style='height: 70vh;'></svg>
+      <div class='flex items-center justify-between gap-4 mb-3'>
+        <p class='text-sm text-muted-foreground'>
+          Click a node to expand or collapse its branch. Drag to pan, scroll to zoom.
+        </p>
+        <button
+          id='mindmap-fullscreen-btn'
+          class='shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted transition'
+        >
+          <i class='fas fa-expand mr-1'></i> Fullscreen
+        </button>
+      </div>
+      <div
+        id='mindmap-container'
+        class='bg-card border border-border rounded-xl p-2 h-[70vh]'
+      >
+        <svg id='mindmap-svg' class='w-full h-full block cursor-grab active:cursor-grabbing'
+        ></svg>
       </div>
       <script type='text/template' id='mindmap-outline' set:html={mindmapOutline} />
     </div>
@@ -88,11 +100,24 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
   </div>
 </Layout>
 
+<style>
+  #mindmap-container:fullscreen,
+  #mindmap-container:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    padding: 1rem;
+  }
+</style>
+
 <script>
   const listView = document.getElementById('view-list');
   const mapView = document.getElementById('view-mindmap');
   const buttons = document.querySelectorAll<HTMLButtonElement>('.view-toggle-btn');
+  const fsBtn = document.getElementById('mindmap-fullscreen-btn');
+  const mmContainer = document.getElementById('mindmap-container');
   let mindmapRendered = false;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let mm: any = null;
 
   async function renderMindmap() {
     const svg = document.getElementById('mindmap-svg');
@@ -105,9 +130,9 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
       const { Markmap } = await import('https://cdn.jsdelivr.net/npm/markmap-view/+esm');
 
       const transformer = new Transformer();
-      const { root } = transformer.transform(outlineEl.textContent ?? '');
+      const { root: data } = transformer.transform(outlineEl.textContent ?? '');
 
-      const mm = Markmap.create(
+      mm = Markmap.create(
         svg,
         {
           initialExpandLevel: 0,
@@ -116,9 +141,20 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
           // node) so a whole lineage keeps one consistent color.
           colorFreezeLevel: 1,
         },
-        root
+        data
       );
       requestAnimationFrame(() => mm.fit());
+
+      // Auto-focus the last node clicked, once its expand/collapse
+      // animation has had time to settle.
+      svg.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const nodeEl = target.closest('.markmap-node') as (HTMLElement & { __data__?: unknown }) | null;
+        const datum = nodeEl?.__data__;
+        if (datum) {
+          setTimeout(() => mm?.ensureVisible(datum), 350);
+        }
+      });
     } catch (err) {
       console.error('Mindmap failed to render', err);
       svg.insertAdjacentHTML(
@@ -149,4 +185,38 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => activate(btn.dataset.view ?? 'list'));
   });
+
+  // Fullscreen toggle for the mindmap panel.
+  interface FullscreenEl extends HTMLElement {
+    webkitRequestFullscreen?: () => void;
+  }
+  interface FullscreenDoc extends Document {
+    webkitExitFullscreen?: () => void;
+    webkitFullscreenElement?: Element;
+  }
+
+  fsBtn?.addEventListener('click', () => {
+    const doc = document as FullscreenDoc;
+    const isFullscreen = document.fullscreenElement || doc.webkitFullscreenElement;
+    if (isFullscreen) {
+      (document.exitFullscreen || doc.webkitExitFullscreen)?.call(document);
+    } else {
+      const el = mmContainer as FullscreenEl | null;
+      (el?.requestFullscreen || el?.webkitRequestFullscreen)?.call(el);
+    }
+  });
+
+  function onFullscreenChange() {
+    const doc = document as FullscreenDoc;
+    const isFs = (document.fullscreenElement || doc.webkitFullscreenElement) === mmContainer;
+    if (fsBtn) {
+      fsBtn.innerHTML = isFs
+        ? '<i class="fas fa-compress mr-1"></i> Exit Fullscreen'
+        : '<i class="fas fa-expand mr-1"></i> Fullscreen';
+    }
+    requestAnimationFrame(() => mm?.fit());
+  }
+
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 </script>
