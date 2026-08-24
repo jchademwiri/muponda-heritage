@@ -88,6 +88,32 @@ const mindmapSource = generateMindmap(root, family.members);
   const listView = document.getElementById('view-list');
   const mapView = document.getElementById('view-mindmap');
   const buttons = document.querySelectorAll<HTMLButtonElement>('.view-toggle-btn');
+  let mermaidRendered = false;
+
+  async function renderMindmap() {
+    const pre = mapView?.querySelector<HTMLElement>('.mermaid');
+    if (!pre) return;
+    try {
+      const { default: mermaid } = await import(
+        'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+      );
+      const isDark = document.documentElement.classList.contains('dark');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: isDark ? 'dark' : 'neutral',
+        securityLevel: 'loose',
+        mindmap: { padding: 12 },
+      });
+      await mermaid.run({ nodes: [pre] });
+    } catch (err) {
+      console.error('Mermaid failed to render', err);
+      pre.insertAdjacentHTML(
+        'beforebegin',
+        '<p class="text-sm text-muted-foreground mb-4"><i class="fas fa-triangle-exclamation mr-1"></i> The diagram failed to load. Try refreshing, or use the List view instead.</p>'
+      );
+      pre.classList.add('hidden');
+    }
+  }
 
   function activate(view: string) {
     listView?.classList.toggle('hidden', view !== 'list');
@@ -98,22 +124,15 @@ const mindmapSource = generateMindmap(root, family.members);
       btn.classList.toggle('text-primary-foreground', active);
       btn.classList.toggle('text-muted-foreground', !active);
     });
+    // Render lazily, only once the container is actually visible -
+    // Mermaid can't measure text correctly inside a display:none ancestor.
+    if (view === 'mindmap' && !mermaidRendered) {
+      mermaidRendered = true;
+      renderMindmap();
+    }
   }
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => activate(btn.dataset.view ?? 'list'));
   });
-</script>
-
-<script type='module'>
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
-  const isDark = document.documentElement.classList.contains('dark');
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: isDark ? 'dark' : 'neutral',
-    securityLevel: 'loose',
-    mindmap: { padding: 12 },
-  });
-  mermaid.run({ querySelector: '.mermaid' });
 </script>
