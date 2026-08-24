@@ -177,7 +177,7 @@ export const chademwiriMembers: FamilyMember[] = [
   { id: 'batsirai', name: 'Batsirai', fatherId: 'rhino-1976', motherId: 'mai-christine', generation: 3, confirmed: true },
   { id: 'tadiwa', name: 'Tadiwa', fatherId: 'rhino-1976', motherId: 'mai-tadiwa', generation: 3, confirmed: true },
   { id: 'johane', name: 'Johane', fatherId: 'rhino-1976', motherId: 'mai-tadiwa', generation: 3, confirmed: true },
-  { id: 'tanaka', name: 'Tanaka', fatherId: 'rhino-1976', motherId: 'mai-tadiwa', generation: 3, confirmed: true },
+  { id: 'tanaka', name: 'Blessing', fatherId: 'rhino-1976', motherId: 'mai-tadiwa', generation: 3, confirmed: true },
   { id: 'tanyaradzwa', name: 'Tanyaradzwa', fatherId: 'rhino-1976', motherId: 'mai-tanyaradzwa', generation: 3, confirmed: true },
   { id: 'rhino-ii', name: 'Rhino', fatherId: 'rhino-1976', motherId: 'mai-tanyaradzwa', generation: 3, confirmed: true, notes: "Named after his father, Rhino '76." },
   { id: 'rhyn', name: 'Rhyn', fatherId: 'rhino-1976', motherId: 'mai-tanyaradzwa', generation: 3, confirmed: true },
