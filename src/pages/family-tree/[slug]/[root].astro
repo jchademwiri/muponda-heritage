@@ -109,6 +109,18 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
   }
 </style>
 
+<style is:global>
+  /* Markmap renders node labels with its own default (dark) text color,
+     independent of the site's theme - it doesn't know about dark mode.
+     Force it to follow our theme instead. Higher specificity (ID) plus
+     !important covers both Markmap's embedded <style> and any inline
+     style it sets directly on the text elements. */
+  #mindmap-svg .markmap-node text,
+  #mindmap-svg .markmap-node tspan {
+    fill: var(--foreground) !important;
+  }
+</style>
+
 <script>
   const listView = document.getElementById('view-list');
   const mapView = document.getElementById('view-mindmap');
@@ -146,13 +158,26 @@ const mindmapOutline = generateMindmapOutline(root, family.members);
       requestAnimationFrame(() => mm.fit());
 
       // Auto-focus the last node clicked, once its expand/collapse
-      // animation has had time to settle.
+      // animation has had time to settle. ensureVisible() only nudges a
+      // node minimally into view (it can land at an edge) - Markmap has
+      // no dedicated "center on node" API, so we force centering by
+      // passing padding equal to half the viewport on every side: the
+      // only pan that satisfies that on all four edges at once is
+      // putting the node dead center.
       svg.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
         const nodeEl = target.closest('.markmap-node') as (HTMLElement & { __data__?: unknown }) | null;
         const datum = nodeEl?.__data__;
         if (datum) {
-          setTimeout(() => mm?.ensureVisible(datum), 350);
+          setTimeout(() => {
+            const { width, height } = svg.getBoundingClientRect();
+            mm?.ensureVisible(datum, {
+              top: height / 2,
+              bottom: height / 2,
+              left: width / 2,
+              right: width / 2,
+            });
+          }, 350);
         }
       });
     } catch (err) {
