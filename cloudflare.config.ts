@@ -4,12 +4,12 @@ export default defineConfig(({ mode }) => {
   const isStaging = mode === "staging";
   return {
     worker: {
-      name: isStaging ? "muponda-heritage2-website-dev" : "muponda-heritage2-website",
+      name: isStaging ? "muponda-heritage-dev" : "muponda-heritage",
       compatibilityDate: "2026-12-18",
       assets: {
         directory: "./dist",
       },
-      domains: isStaging ? ["dev-test2.playhousemedia.net"] : ["test2.playhousemedia.net"],
+      domains: isStaging ? ["dev-test.playhousemedia.net"] : ["test.playhousemedia.net"],
     },
   };
 });
