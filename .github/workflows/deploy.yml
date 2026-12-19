@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare (Muponda Heritage2)
+name: Deploy to Cloudflare (Muponda Heritage)
 
 on:
   push:
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Build & Deploy (muponda-heritage2-website)
+    name: Build & Deploy (muponda-heritage)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
