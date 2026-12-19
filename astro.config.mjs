@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: 'https://mupondadynasty.com',
+  site: "https://test2.playhousemedia.net",
   integrations: [sitemap()],
 
   vite: {
